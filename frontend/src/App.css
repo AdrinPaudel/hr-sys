@@ -1,0 +1,333 @@
+/* --- Global & Layout --- */
+body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+}
+
+.app-header {
+  padding: 15px;
+  background-color: #f8f8f8;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.results-display {
+  flex-grow: 1; /* Takes up all available space */
+  overflow-y: auto; /* Allows scrolling */
+  padding: 20px;
+  background-color: #fcfcfc;
+}
+
+.welcome-message, .loading-message {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    margin-top: 50px;
+}
+
+/* --- Input Bar --- */
+.input-bar {
+  display: flex;
+  padding: 15px;
+  background-color: #e9ecef;
+  border-top: 1px solid #d3d9e0;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  bottom: 0;
+}
+
+.input-bar input {
+  flex-grow: 1;
+  padding: 12px 20px;
+  border: 1px solid #c8d0d9;
+  border-radius: 25px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-bar input:focus {
+    border-color: #007bff;
+}
+
+.send-button {
+  margin-left: 10px;
+  padding: 10px;
+  border: none;
+  border-radius: 50%; 
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  width: 45px;
+  height: 45px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.send-button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+.send-button:disabled {
+  background-color: #b0b0b0;
+  cursor: not-allowed;
+}
+
+/* --- Output Panel & Error --- */
+.output-panel {
+  margin-bottom: 20px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+  
+  /* DEFAULT HUE (Subtle Gray/Blue) */
+  background-color: #f7f9fb; 
+  border: 1px solid #d3dee8;
+}
+
+/* Three rotating hues for the result boxes */
+.results-display > .output-panel:nth-child(3n+1) {
+    background-color: #f5faff; /* Light Blue */
+    border-color: #b3d9ff;
+}
+.results-display > .output-panel:nth-child(3n+2) {
+    background-color: #f5fff5; /* Very Light Green */
+    border-color: #c3e6cb;
+}
+.results-display > .output-panel:nth-child(3n+3) {
+    background-color: #fff9f5; /* Very Light Peach/Orange */
+    border-color: #fbe0c9;
+}
+
+
+/* Style for the collapsed state (makes it clickable) */
+.output-panel.collapsible {
+    cursor: pointer;
+    background-color: #e9f3ff; /* Lighter background for clickable cue */
+    border-color: #007bff;
+}
+.output-panel:not(.collapsible) {
+    cursor: default;
+}
+
+.output-panel h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-top: 0;
+    padding-bottom: 10px;
+}
+
+/* --- STYLES FOR RESTRUCTURED PANEL --- */
+.divider {
+    border: 0;
+    height: 1px;
+    background: #c8d0d9; /* Neutral divider */
+    margin: 15px 0;
+}
+
+/* 1. Extra Details Row */
+.extra-details-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    margin-bottom: 10px;
+}
+.extra-details-text-placeholder {
+    font-style: italic;
+    color: #6c757d;
+    margin: 0;
+    flex-grow: 1;
+    line-height: 1.4;
+    padding-right: 15px; 
+}
+.extra-details-button {
+    background: none;
+    border: 1px solid #007bff;
+    color: #007bff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+.extra-details-button:hover {
+    background-color: #e9f3ff;
+}
+
+
+/* 2. Format Control Row */
+.format-control-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+.record-count {
+    font-weight: bold;
+    color: #007bff;
+    margin: 0;
+}
+
+.output-format-selector span {
+    font-weight: 500;
+    color: #333;
+    margin-right: 5px;
+}
+
+.output-format-selector {
+    display: flex;
+    align-items: center;
+}
+
+.format-button {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    color: #333;
+    padding: 5px 10px;
+    margin-left: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.format-button.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.format-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* --- Chart Summary Styles (UPDATED) --- */
+.chart-placeholder.chart-summary {
+    background-color: #f0f7ff; 
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #c8d0d9;
+    margin-top: 10px;
+    text-align: left; /* Override center alignment */
+    color: #333;
+    font-weight: normal;
+}
+
+.chart-summary h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: #007bff;
+    border-bottom: 1px solid #007bff;
+    padding-bottom: 5px;
+}
+
+.chart-data-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.chart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dotted #e9ecef;
+}
+
+.chart-label {
+    font-weight: 500;
+    color: #333;
+}
+
+.chart-value {
+    font-weight: bold;
+    color: #16a085; /* Teal color for value */
+}
+
+.chart-note {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #e9ecef;
+}
+
+/* --- Error Styles --- */
+.error-message {
+    padding: 15px;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* --- Table Styles (Custom Colors and Grid Lines) --- */
+.table-container {
+    width: 100%;
+    overflow-x: auto; 
+    margin-top: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.output-panel table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse; /* For grid lines */
+    border-spacing: 0;
+    font-size: 13px;
+    background-color: white;
+}
+
+.output-panel th,
+.output-panel td {
+    padding: 10px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e9ecef;
+    border-right: 1px solid #ddd; /* Vertical grid line */
+}
+
+/* Remove border-right from the last column */
+.output-panel th:last-child,
+.output-panel td:last-child {
+    border-right: none;
+}
+
+.output-panel th {
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+    border-top: none;
+}
+
+/* 🌈 CUSTOM COLUMN COLORS (Minimalist 3-color scheme) */
+.output-panel th:nth-child(3n+1) { background-color: #34495e; } /* Dark Blue-Gray */
+.output-panel th:nth-child(3n+2) { background-color: #16a085; } /* Teal */
+.output-panel th:nth-child(3n+3) { background-color: #7f8c8d; } /* Neutral Gray */
+
+
+.output-panel tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+.output-panel tr:hover {
+    background-color: #e9f3ff;
+    cursor: default;
+}

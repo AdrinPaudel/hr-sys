@@ -1,0 +1,9 @@
+# File: backend/requirements.txt
+# Required packages for FastAPI, MySQL connection, LLM interaction, and data generation.
+
+fastapi
+uvicorn
+python-dotenv
+mysql-connector-python
+openai>=1.0.0
+Faker
